@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror Gardens — Spot the Difference</title>
+<meta name="description" content="Six hand-drawn picture pairs. Find every difference before the lanterns dim.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Mirror Gardens</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <div id="level-label" class="level-label">Level 1 · Lantern Garden</div>
+    <div class="top-actions">
+      <button id="btn-levels" type="button" title="Level map (L)">Levels</button>
+      <button id="btn-sound" type="button" title="Sound on/off (M)" aria-pressed="false">Sound</button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card timer-card">
+      <span class="hud-name">Time</span>
+      <strong id="hud-time">2:30</strong>
+      <div class="timebar"><div id="timebar-fill"></div></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-name">Found</span>
+      <strong><span id="hud-found">0</span><span class="hud-dim"> / </span><span id="hud-total">9</span></strong>
+      <div id="found-dots" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card remain-card">
+      <span class="hud-name">Still hiding</span>
+      <strong id="hud-remain">9</strong>
+    </div>
+    <div class="hud-card">
+      <span class="hud-name">Score</span>
+      <strong id="hud-score">0</strong>
+      <span id="hud-combo" class="combo"></span>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-hint" type="button" title="Reveal a hint, −150 pts (H)">Hint <span id="hint-count">×3</span></button>
+      <button id="btn-lens" type="button" title="Magnifier lens (Z)" aria-pressed="false">Lens</button>
+      <button id="btn-restart" type="button" title="Restart level (R)">Restart</button>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span></figcaption>
+      <canvas id="panel-left" width="560" height="420" aria-label="Original picture. Click a difference."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag alt">Mirror</span></figcaption>
+      <canvas id="panel-right" width="560" height="420" aria-label="Changed picture. Click a difference."></canvas>
+    </figure>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="floaters" aria-hidden="true"></div>
+  </main>
+
+  <footer id="footbar">
+    <p id="message">Click anything that differs between the two pictures. A wrong click costs 5 seconds.</p>
+    <p class="keys">Arrows move the ring · Enter marks · H hint · Z lens · P pause</p>
+  </footer>
+
+  <div id="overlay" class="overlay">
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <div id="overlay-body"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
